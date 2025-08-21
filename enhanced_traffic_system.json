@@ -1,0 +1,646 @@
+{
+  "road_network": {
+    "roads": [
+      {
+        "road_id": "ROAD-001",
+        "start_point": {
+          "x": 100,
+          "y": 200
+        },
+        "end_point": {
+          "x": 700,
+          "y": 200
+        },
+        "lanes": 2,
+        "direction": "horizontal",
+        "speed_limit": 50,
+        "connected_intersections": [
+          "INT-001",
+          "INT-002"
+        ]
+      },
+      {
+        "road_id": "ROAD-002",
+        "start_point": {
+          "x": 100,
+          "y": 400
+        },
+        "end_point": {
+          "x": 700,
+          "y": 400
+        },
+        "lanes": 2,
+        "direction": "horizontal",
+        "speed_limit": 50,
+        "connected_intersections": [
+          "INT-003",
+          "INT-004"
+        ]
+      },
+      {
+        "road_id": "ROAD-003",
+        "start_point": {
+          "x": 300,
+          "y": 100
+        },
+        "end_point": {
+          "x": 300,
+          "y": 500
+        },
+        "lanes": 2,
+        "direction": "vertical",
+        "speed_limit": 45,
+        "connected_intersections": [
+          "INT-001",
+          "INT-003"
+        ]
+      },
+      {
+        "road_id": "ROAD-004",
+        "start_point": {
+          "x": 500,
+          "y": 100
+        },
+        "end_point": {
+          "x": 500,
+          "y": 500
+        },
+        "lanes": 2,
+        "direction": "vertical",
+        "speed_limit": 45,
+        "connected_intersections": [
+          "INT-002",
+          "INT-004"
+        ]
+      }
+    ]
+  },
+  "traffic_lights": [
+    {
+      "intersection_id": "INT-001",
+      "location": {
+        "x": 300,
+        "y": 200
+      },
+      "current_phase": "red",
+      "timing": {
+        "red": 30,
+        "yellow": 5,
+        "green": 25
+      },
+      "traffic_flow": {
+        "north": 45,
+        "south": 38,
+        "east": 52,
+        "west": 41
+      },
+      "coordinated_drone": "DRONE-001",
+      "optimization_status": "active",
+      "phase_timer": 15,
+      "connected_roads": [
+        "ROAD-001",
+        "ROAD-003"
+      ]
+    },
+    {
+      "intersection_id": "INT-002",
+      "location": {
+        "x": 500,
+        "y": 200
+      },
+      "current_phase": "green",
+      "timing": {
+        "red": 25,
+        "yellow": 5,
+        "green": 30
+      },
+      "traffic_flow": {
+        "north": 62,
+        "south": 55,
+        "east": 48,
+        "west": 59
+      },
+      "coordinated_drone": "DRONE-002",
+      "optimization_status": "active",
+      "phase_timer": 22,
+      "connected_roads": [
+        "ROAD-001",
+        "ROAD-004"
+      ]
+    },
+    {
+      "intersection_id": "INT-003",
+      "location": {
+        "x": 300,
+        "y": 400
+      },
+      "current_phase": "yellow",
+      "timing": {
+        "red": 35,
+        "yellow": 5,
+        "green": 20
+      },
+      "traffic_flow": {
+        "north": 71,
+        "south": 68,
+        "east": 33,
+        "west": 44
+      },
+      "coordinated_drone": "DRONE-003",
+      "optimization_status": "congested",
+      "phase_timer": 3,
+      "connected_roads": [
+        "ROAD-002",
+        "ROAD-003"
+      ]
+    },
+    {
+      "intersection_id": "INT-004",
+      "location": {
+        "x": 500,
+        "y": 400
+      },
+      "current_phase": "green",
+      "timing": {
+        "red": 28,
+        "yellow": 5,
+        "green": 27
+      },
+      "traffic_flow": {
+        "north": 58,
+        "south": 47,
+        "east": 39,
+        "west": 52
+      },
+      "coordinated_drone": "DRONE-004",
+      "optimization_status": "active",
+      "phase_timer": 18,
+      "connected_roads": [
+        "ROAD-002",
+        "ROAD-004"
+      ]
+    }
+  ],
+  "vehicles": [
+    {
+      "vehicle_id": "VEH-001",
+      "type": "car",
+      "position": {
+        "x": 120,
+        "y": 195
+      },
+      "speed": 35,
+      "direction": "east",
+      "current_road": "ROAD-001",
+      "destination": "INT-002",
+      "color": "#FF6B6B"
+    },
+    {
+      "vehicle_id": "VEH-002",
+      "type": "truck",
+      "position": {
+        "x": 180,
+        "y": 195
+      },
+      "speed": 25,
+      "direction": "east",
+      "current_road": "ROAD-001",
+      "destination": "INT-001",
+      "color": "#4ECDC4"
+    },
+    {
+      "vehicle_id": "VEH-003",
+      "type": "car",
+      "position": {
+        "x": 295,
+        "y": 150
+      },
+      "speed": 40,
+      "direction": "south",
+      "current_road": "ROAD-003",
+      "destination": "INT-003",
+      "color": "#45B7D1"
+    },
+    {
+      "vehicle_id": "VEH-004",
+      "type": "bus",
+      "position": {
+        "x": 305,
+        "y": 350
+      },
+      "speed": 30,
+      "direction": "north",
+      "current_road": "ROAD-003",
+      "destination": "INT-001",
+      "color": "#F7B731"
+    },
+    {
+      "vehicle_id": "VEH-005",
+      "type": "car",
+      "position": {
+        "x": 495,
+        "y": 180
+      },
+      "speed": 38,
+      "direction": "south",
+      "current_road": "ROAD-004",
+      "destination": "INT-004",
+      "color": "#5F27CD"
+    },
+    {
+      "vehicle_id": "VEH-006",
+      "type": "car",
+      "position": {
+        "x": 450,
+        "y": 195
+      },
+      "speed": 42,
+      "direction": "east",
+      "current_road": "ROAD-001",
+      "destination": "INT-002",
+      "color": "#00D2D3"
+    },
+    {
+      "vehicle_id": "VEH-007",
+      "type": "motorcycle",
+      "position": {
+        "x": 320,
+        "y": 405
+      },
+      "speed": 45,
+      "direction": "east",
+      "current_road": "ROAD-002",
+      "destination": "INT-004",
+      "color": "#FF9FF3"
+    },
+    {
+      "vehicle_id": "VEH-008",
+      "type": "car",
+      "position": {
+        "x": 505,
+        "y": 450
+      },
+      "speed": 33,
+      "direction": "north",
+      "current_road": "ROAD-004",
+      "destination": "INT-002",
+      "color": "#54A0FF"
+    }
+  ],
+  "drones": [
+    {
+      "drone_id": "DRONE-001",
+      "position": {
+        "x": 280,
+        "y": 180,
+        "altitude": 120
+      },
+      "battery_level": 85,
+      "communication_tower": "TOWER-A",
+      "signal_strength": -65,
+      "mission": "traffic_coordination",
+      "sensors": [
+        "camera",
+        "thermal",
+        "traffic_counter"
+      ],
+      "data_transmission_rate": "150 Mbps",
+      "packet_loss": 0.02,
+      "patrol_area": {
+        "center": {
+          "x": 300,
+          "y": 200
+        },
+        "radius": 50
+      },
+      "status": "active"
+    },
+    {
+      "drone_id": "DRONE-002",
+      "position": {
+        "x": 480,
+        "y": 180,
+        "altitude": 115
+      },
+      "battery_level": 72,
+      "communication_tower": "TOWER-B",
+      "signal_strength": -58,
+      "mission": "traffic_coordination",
+      "sensors": [
+        "camera",
+        "lidar",
+        "traffic_counter"
+      ],
+      "data_transmission_rate": "140 Mbps",
+      "packet_loss": 0.01,
+      "patrol_area": {
+        "center": {
+          "x": 500,
+          "y": 200
+        },
+        "radius": 50
+      },
+      "status": "active"
+    },
+    {
+      "drone_id": "DRONE-003",
+      "position": {
+        "x": 280,
+        "y": 380,
+        "altitude": 125
+      },
+      "battery_level": 91,
+      "communication_tower": "TOWER-A",
+      "signal_strength": -72,
+      "mission": "accident_response",
+      "sensors": [
+        "camera",
+        "thermal",
+        "emergency_beacon"
+      ],
+      "data_transmission_rate": "120 Mbps",
+      "packet_loss": 0.03,
+      "patrol_area": {
+        "center": {
+          "x": 300,
+          "y": 400
+        },
+        "radius": 50
+      },
+      "status": "responding"
+    },
+    {
+      "drone_id": "DRONE-004",
+      "position": {
+        "x": 480,
+        "y": 380,
+        "altitude": 100
+      },
+      "battery_level": 68,
+      "communication_tower": "TOWER-B",
+      "signal_strength": -61,
+      "mission": "traffic_coordination",
+      "sensors": [
+        "camera",
+        "weather_sensor",
+        "traffic_counter"
+      ],
+      "data_transmission_rate": "160 Mbps",
+      "packet_loss": 0.015,
+      "patrol_area": {
+        "center": {
+          "x": 500,
+          "y": 400
+        },
+        "radius": 50
+      },
+      "status": "active"
+    },
+    {
+      "drone_id": "DRONE-005",
+      "position": {
+        "x": 200,
+        "y": 300,
+        "altitude": 110
+      },
+      "battery_level": 77,
+      "communication_tower": "TOWER-C",
+      "signal_strength": -69,
+      "mission": "patrol",
+      "sensors": [
+        "camera",
+        "radar",
+        "air_quality"
+      ],
+      "data_transmission_rate": "135 Mbps",
+      "packet_loss": 0.018,
+      "patrol_area": {
+        "center": {
+          "x": 200,
+          "y": 300
+        },
+        "radius": 75
+      },
+      "status": "patrol"
+    },
+    {
+      "drone_id": "DRONE-006",
+      "position": {
+        "x": 600,
+        "y": 300,
+        "altitude": 130
+      },
+      "battery_level": 83,
+      "communication_tower": "TOWER-C",
+      "signal_strength": -63,
+      "mission": "surveillance",
+      "sensors": [
+        "camera",
+        "zoom_lens",
+        "night_vision"
+      ],
+      "data_transmission_rate": "145 Mbps",
+      "packet_loss": 0.012,
+      "patrol_area": {
+        "center": {
+          "x": 600,
+          "y": 300
+        },
+        "radius": 60
+      },
+      "status": "active"
+    }
+  ],
+  "cellular_towers": [
+    {
+      "tower_id": "TOWER-A",
+      "location": {
+        "x": 250,
+        "y": 250
+      },
+      "frequency_bands": [
+        "2.4GHz",
+        "5GHz",
+        "28GHz"
+      ],
+      "connected_drones": [
+        "DRONE-001",
+        "DRONE-003"
+      ],
+      "bandwidth_usage": 78,
+      "signal_coverage_radius": 150,
+      "packet_processing_rate": "1000 packets/sec",
+      "uplink_capacity": "500 Mbps",
+      "downlink_capacity": "800 Mbps"
+    },
+    {
+      "tower_id": "TOWER-B",
+      "location": {
+        "x": 550,
+        "y": 250
+      },
+      "frequency_bands": [
+        "2.4GHz",
+        "5GHz",
+        "28GHz"
+      ],
+      "connected_drones": [
+        "DRONE-002",
+        "DRONE-004"
+      ],
+      "bandwidth_usage": 45,
+      "signal_coverage_radius": 160,
+      "packet_processing_rate": "1200 packets/sec",
+      "uplink_capacity": "600 Mbps",
+      "downlink_capacity": "900 Mbps"
+    },
+    {
+      "tower_id": "TOWER-C",
+      "location": {
+        "x": 400,
+        "y": 350
+      },
+      "frequency_bands": [
+        "2.4GHz",
+        "5GHz",
+        "28GHz"
+      ],
+      "connected_drones": [
+        "DRONE-005",
+        "DRONE-006"
+      ],
+      "bandwidth_usage": 52,
+      "signal_coverage_radius": 170,
+      "packet_processing_rate": "1100 packets/sec",
+      "uplink_capacity": "550 Mbps",
+      "downlink_capacity": "850 Mbps"
+    }
+  ],
+  "accidents": [
+    {
+      "accident_id": "ACC-001",
+      "location": {
+        "x": 295,
+        "y": 405
+      },
+      "type": "vehicle_collision",
+      "severity": "moderate",
+      "detected_time": "2025-08-07T13:15:30Z",
+      "responding_drone": "DRONE-003",
+      "rescue_teams_notified": [
+        "Fire Department",
+        "Ambulance",
+        "Police"
+      ],
+      "estimated_arrival": {
+        "fire": "8 min",
+        "ambulance": "6 min",
+        "police": "4 min"
+      },
+      "drone_actions": [
+        "aerial_assessment",
+        "traffic_rerouting",
+        "emergency_communication"
+      ],
+      "live_feed_active": true,
+      "affected_roads": [
+        "ROAD-002",
+        "ROAD-003"
+      ],
+      "traffic_diverted": true
+    }
+  ],
+  "traffic_prediction": {
+    "current_conditions": {
+      "temperature": 28,
+      "humidity": 65,
+      "weather": "partly_cloudy",
+      "visibility": 10,
+      "wind_speed": 12,
+      "precipitation": 0
+    },
+    "predictions": [
+      {
+        "time_horizon": "15_minutes",
+        "intersection": "INT-001",
+        "predicted_flow": {
+          "north": 48,
+          "south": 42,
+          "east": 58,
+          "west": 45
+        },
+        "confidence": 0.87,
+        "recommended_timing": {
+          "red": 28,
+          "yellow": 5,
+          "green": 27
+        }
+      },
+      {
+        "time_horizon": "30_minutes",
+        "intersection": "INT-002",
+        "predicted_flow": {
+          "north": 55,
+          "south": 48,
+          "east": 52,
+          "west": 61
+        },
+        "confidence": 0.82,
+        "recommended_timing": {
+          "red": 30,
+          "yellow": 5,
+          "green": 25
+        }
+      },
+      {
+        "time_horizon": "60_minutes",
+        "intersection": "INT-003",
+        "predicted_flow": {
+          "north": 35,
+          "south": 28,
+          "east": 18,
+          "west": 25
+        },
+        "confidence": 0.75,
+        "recommended_timing": {
+          "red": 40,
+          "yellow": 5,
+          "green": 15
+        }
+      },
+      {
+        "time_horizon": "15_minutes",
+        "intersection": "INT-004",
+        "predicted_flow": {
+          "north": 52,
+          "south": 44,
+          "east": 41,
+          "west": 58
+        },
+        "confidence": 0.84,
+        "recommended_timing": {
+          "red": 26,
+          "yellow": 5,
+          "green": 29
+        }
+      }
+    ],
+    "weather_impact_factors": {
+      "temperature_coefficient": 0.12,
+      "precipitation_coefficient": 0.45,
+      "visibility_coefficient": 0.28,
+      "wind_coefficient": 0.08
+    }
+  },
+  "system_status": {
+    "total_drones_active": 6,
+    "intersections_monitored": 4,
+    "active_incidents": 1,
+    "total_vehicles": 8,
+    "system_uptime": "99.7%",
+    "data_processing_rate": "4.2 GB/hour",
+    "prediction_accuracy": "84.3%",
+    "response_time_average": "3.2 minutes",
+    "road_segments": 4
+  }
+}

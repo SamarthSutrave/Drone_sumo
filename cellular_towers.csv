@@ -1,0 +1,4 @@
+tower_id,location,frequency_bands,connected_drones,bandwidth_usage,signal_coverage_radius,packet_processing_rate,uplink_capacity,downlink_capacity
+TOWER-A,"{'lat': 40.758, 'lng': -73.986}","['2.4GHz', '5GHz', '28GHz']","['DRONE-001', 'DRONE-003']",78,2.5 km,1000 packets/sec,500 Mbps,800 Mbps
+TOWER-B,"{'lat': 40.762, 'lng': -73.978}","['2.4GHz', '5GHz', '28GHz']",['DRONE-002'],45,2.8 km,1200 packets/sec,600 Mbps,900 Mbps
+TOWER-C,"{'lat': 40.754, 'lng': -73.982}","['2.4GHz', '5GHz', '28GHz']",['DRONE-004'],52,3.0 km,1100 packets/sec,550 Mbps,850 Mbps

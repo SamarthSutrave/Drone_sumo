@@ -1,0 +1,4 @@
+intersection_id,location,current_phase,timing,traffic_flow,coordinated_drone,optimization_status
+INT-001,"{'lat': 40.7589, 'lng': -73.9851}",red,"{'red': 30, 'yellow': 5, 'green': 25}","{'north': 45, 'south': 38, 'east': 52, 'west': 41}",DRONE-001,active
+INT-002,"{'lat': 40.7614, 'lng': -73.9776}",green,"{'red': 25, 'yellow': 5, 'green': 30}","{'north': 62, 'south': 55, 'east': 48, 'west': 59}",DRONE-002,active
+INT-003,"{'lat': 40.7505, 'lng': -73.9934}",yellow,"{'red': 35, 'yellow': 5, 'green': 20}","{'north': 71, 'south': 68, 'east': 33, 'west': 44}",DRONE-003,congested

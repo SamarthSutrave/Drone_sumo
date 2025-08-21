@@ -1,0 +1,5 @@
+drone_id,position,battery_level,communication_tower,signal_strength,mission,sensors,data_transmission_rate,packet_loss
+DRONE-001,"{'lat': 40.7589, 'lng': -73.9851, 'altitude': 120}",85,TOWER-A,-65,traffic_coordination,"['camera', 'thermal', 'traffic_counter']",150 Mbps,0.02
+DRONE-002,"{'lat': 40.7614, 'lng': -73.9776, 'altitude': 115}",72,TOWER-B,-58,traffic_coordination,"['camera', 'lidar', 'traffic_counter']",140 Mbps,0.01
+DRONE-003,"{'lat': 40.7505, 'lng': -73.9934, 'altitude': 125}",91,TOWER-A,-72,accident_response,"['camera', 'thermal', 'emergency_beacon']",120 Mbps,0.03
+DRONE-004,"{'lat': 40.755, 'lng': -73.984, 'altitude': 100}",68,TOWER-C,-61,patrol,"['camera', 'weather_sensor', 'traffic_counter']",160 Mbps,0.015

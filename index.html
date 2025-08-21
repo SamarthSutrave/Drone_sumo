@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Traffic Simulation - Smart City Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <h1>🚁 Smart Traffic Simulation System</h1>
+            <div class="header-controls">
+                <div class="system-status">
+                    <span class="status status--success" id="systemStatus">System Active</span>
+                    <span class="system-uptime">Simulation Speed: <span id="speedDisplay">1x</span></span>
+                </div>
+                <button class="btn btn--primary" id="emergencyBtn">🚨 Emergency Alert</button>
+            </div>
+        </header>
+
+        <!-- Control Panel -->
+        <div class="control-panel">
+            <div class="control-section">
+                <h3>Vehicle Controls</h3>
+                <div class="control-buttons">
+                    <button class="btn btn--secondary" id="addCarBtn">🚗 Add Car</button>
+                    <button class="btn btn--secondary" id="addTruckBtn">🚛 Add Truck</button>
+                    <button class="btn btn--secondary" id="addBusBtn">🚌 Add Bus</button>
+                    <button class="btn btn--secondary" id="addMotorcycleBtn">🏍️ Add Motorcycle</button>
+                    <button class="btn btn--outline" id="clearVehiclesBtn">🗑️ Clear All Vehicles</button>
+                </div>
+            </div>
+
+            <div class="control-section">
+                <h3>Drone Controls</h3>
+                <div class="control-buttons">
+                    <button class="btn btn--primary" id="addDroneBtn">🚁 Add Drone</button>
+                    <button class="btn btn--outline" id="toggleDronePatrolBtn">🔄 Toggle Patrol</button>
+                    <select class="form-control" id="droneTypeSelect">
+                        <option value="traffic">Traffic Monitor</option>
+                        <option value="emergency">Emergency Response</option>
+                        <option value="patrol">General Patrol</option>
+                        <option value="surveillance">Surveillance</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="control-section">
+                <h3>Traffic Management</h3>
+                <div class="control-buttons">
+                    <button class="btn btn--outline" id="optimizeTrafficBtn">🔄 Optimize Traffic</button>
+                    <button class="btn btn--outline" id="manualOverrideBtn">⚡ Manual Override</button>
+                </div>
+            </div>
+
+            <div class="control-section">
+                <h3>Simulation Control</h3>
+                <div class="control-buttons">
+                    <button class="btn btn--primary" id="playPauseBtn">⏸️ Pause</button>
+                    <button class="btn btn--outline" id="resetBtn">🔄 Reset Simulation</button>
+                    <div class="speed-control">
+                        <label class="form-label">Speed: <span id="speedValue">1x</span></label>
+                        <input type="range" id="speedSlider" min="0.5" max="5" step="0.5" value="1" class="speed-slider">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Simulation Area -->
+        <div class="simulation-area">
+            <div class="map-container">
+                <canvas id="simulationCanvas" width="1200" height="800"></canvas>
+                <div class="map-overlay">
+                    <div class="legend">
+                        <h4>Legend</h4>
+                        <div class="legend-item">
+                            <div class="legend-color vehicle"></div>
+                            <span>Vehicles</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color drone"></div>
+                            <span>Drones</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color traffic-light"></div>
+                            <span>Traffic Lights</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color tower"></div>
+                            <span>Cell Towers</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color emergency"></div>
+                            <span>Emergencies</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Selection Info Panel -->
+                    <div class="selection-info hidden" id="selectionInfo">
+                        <h4>Selected Entity</h4>
+                        <div id="selectionDetails">
+                            <!-- Dynamic selection details -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats Panel -->
+        <div class="stats-panel">
+            <div class="stat-cards">
+                <div class="stat-card">
+                    <div class="stat-number" id="vehicleCount">8</div>
+                    <div class="stat-label">Active Vehicles</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="droneCount">6</div>
+                    <div class="stat-label">Active Drones</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="trafficLightCount">9</div>
+                    <div class="stat-label">Traffic Lights</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="avgSpeed">42</div>
+                    <div class="stat-label">Avg Speed (km/h)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="emergencyCount">1</div>
+                    <div class="stat-label">Active Emergencies</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="networkStatus">98%</div>
+                    <div class="stat-label">Network Health</div>
+                </div>
+            </div>
+
+            <div class="live-feed">
+                <h4>🔴 Live System Feed</h4>
+                <button class="btn btn--sm btn--outline" id="clearFeedBtn">Clear</button>
+                <div class="feed-content" id="feedContent">
+                    <!-- Live messages will be added here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Weather and Environmental Info -->
+        <div class="environmental-panel">
+            <div class="weather-info">
+                <h4>🌤️ Weather Conditions</h4>
+                <div class="weather-details">
+                    <div class="weather-item">🌡️ Temperature: <span>28°C</span></div>
+                    <div class="weather-item">💨 Wind: <span>12 km/h</span></div>
+                    <div class="weather-item">👁️ Visibility: <span>10 km</span></div>
+                    <div class="weather-item">💧 Humidity: <span>65%</span></div>
+                </div>
+            </div>
+            
+            <div class="traffic-metrics">
+                <h4>📊 Traffic Metrics</h4>
+                <div class="metrics-list">
+                    <div class="metric-item">
+                        <span>Flow Rate:</span>
+                        <span class="metric-value" id="flowRate">245 veh/h</span>
+                    </div>
+                    <div class="metric-item">
+                        <span>Congestion Level:</span>
+                        <span class="metric-value status--warning" id="congestionLevel">Moderate</span>
+                    </div>
+                    <div class="metric-item">
+                        <span>Response Time:</span>
+                        <span class="metric-value status--success" id="responseTime">3.2 min</span>
+                    </div>
+                    <div class="metric-item">
+                        <span>System Uptime:</span>
+                        <span class="metric-value status--success" id="systemUptime">99.7%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Emergency Modal -->
+    <div class="modal hidden" id="emergencyModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>🚨 Emergency Response System</h3>
+                <button class="modal-close" id="modalClose">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">Emergency Type</label>
+                    <select class="form-control" id="emergencyType">
+                        <option value="vehicle_collision">Vehicle Collision</option>
+                        <option value="medical">Medical Emergency</option>
+                        <option value="fire">Fire Incident</option>
+                        <option value="weather">Weather Emergency</option>
+                        <option value="infrastructure">Infrastructure Issue</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Severity Level</label>
+                    <select class="form-control" id="emergencySeverity">
+                        <option value="low">Low Priority</option>
+                        <option value="moderate">Moderate</option>
+                        <option value="high">High Priority</option>
+                        <option value="critical">Critical</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Location Description</label>
+                    <input type="text" class="form-control" id="emergencyLocation" placeholder="Click on map or enter description">
+                </div>
+                <div class="form-group">
+                    <button class="btn btn--primary btn--full-width" id="triggerEmergencyBtn">
+                        🚁 Deploy Emergency Response
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
